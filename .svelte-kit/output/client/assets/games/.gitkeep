@@ -1,0 +1,14 @@
+# This directory will contain game assets
+# Each game should have its own folder with:
+# - 1.mp3, 2.mp3, 3.mp3, etc. (numbered sound files)
+# - 1.jpg, 2.jpg, 3.jpg, etc. (numbered images matching sounds)
+# - image.jpg (fallback image if no numbered image exists)
+#
+# Example structure:
+# resident_evil_4/
+#   ├── 1.mp3 → 1.jpg
+#   ├── 2.mp3 → 2.jpg  
+#   ├── 3.mp3 → image.jpg (fallback)
+#   ├── 1.jpg
+#   ├── 2.jpg
+#   └── image.jpg
