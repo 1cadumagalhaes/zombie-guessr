@@ -26,13 +26,13 @@
  * ```
  */
 declare module '$env/static/private' {
-	export const STARSHIP_SHELL: string;
 	export const MANPATH: string;
+	export const STARSHIP_SHELL: string;
 	export const GHOSTTY_RESOURCES_DIR: string;
 	export const TERM_PROGRAM: string;
 	export const NODE: string;
-	export const TERM: string;
 	export const SHELL: string;
+	export const TERM: string;
 	export const TMPDIR: string;
 	export const TERM_PROGRAM_VERSION: string;
 	export const ZPFX: string;
@@ -40,20 +40,21 @@ declare module '$env/static/private' {
 	export const PMSPEC: string;
 	export const USER: string;
 	export const COMMAND_MODE: string;
-	export const SSH_AUTH_SOCK: string;
 	export const Q_SET_PARENT_CHECK: string;
+	export const SSH_AUTH_SOCK: string;
 	export const __CF_USER_TEXT_ENCODING: string;
 	export const npm_execpath: string;
+	export const AWS_EXECUTION_ENV: string;
 	export const PATH: string;
 	export const npm_package_json: string;
 	export const _: string;
-	export const LaunchInstanceID: string;
 	export const GHOSTTY_SHELL_FEATURES: string;
+	export const LaunchInstanceID: string;
 	export const SHELL_PID: string;
 	export const __CFBundleIdentifier: string;
 	export const npm_command: string;
-	export const TTY: string;
 	export const PWD: string;
+	export const TTY: string;
 	export const npm_lifecycle_event: string;
 	export const npm_package_name: string;
 	export const LANG: string;
@@ -61,19 +62,19 @@ declare module '$env/static/private' {
 	export const XPC_FLAGS: string;
 	export const npm_package_version: string;
 	export const XPC_SERVICE_NAME: string;
-	export const SHLVL: string;
 	export const HOME: string;
+	export const SHLVL: string;
 	export const TERMINFO: string;
 	export const ZSH_CACHE_DIR: string;
-	export const STARSHIP_SESSION_KEY: string;
 	export const LOGNAME: string;
+	export const STARSHIP_SESSION_KEY: string;
 	export const npm_lifecycle_script: string;
 	export const XDG_DATA_DIRS: string;
 	export const GHOSTTY_BIN_DIR: string;
 	export const BUN_INSTALL: string;
 	export const npm_config_user_agent: string;
-	export const Q_TERM: string;
 	export const QTERM_SESSION_ID: string;
+	export const Q_TERM: string;
 	export const OSLogRateLimit: string;
 	export const SECURITYSESSIONID: string;
 	export const npm_node_execpath: string;
@@ -108,13 +109,13 @@ declare module '$env/static/public' {
  */
 declare module '$env/dynamic/private' {
 	export const env: {
-		STARSHIP_SHELL: string;
 		MANPATH: string;
+		STARSHIP_SHELL: string;
 		GHOSTTY_RESOURCES_DIR: string;
 		TERM_PROGRAM: string;
 		NODE: string;
-		TERM: string;
 		SHELL: string;
+		TERM: string;
 		TMPDIR: string;
 		TERM_PROGRAM_VERSION: string;
 		ZPFX: string;
@@ -122,20 +123,21 @@ declare module '$env/dynamic/private' {
 		PMSPEC: string;
 		USER: string;
 		COMMAND_MODE: string;
-		SSH_AUTH_SOCK: string;
 		Q_SET_PARENT_CHECK: string;
+		SSH_AUTH_SOCK: string;
 		__CF_USER_TEXT_ENCODING: string;
 		npm_execpath: string;
+		AWS_EXECUTION_ENV: string;
 		PATH: string;
 		npm_package_json: string;
 		_: string;
-		LaunchInstanceID: string;
 		GHOSTTY_SHELL_FEATURES: string;
+		LaunchInstanceID: string;
 		SHELL_PID: string;
 		__CFBundleIdentifier: string;
 		npm_command: string;
-		TTY: string;
 		PWD: string;
+		TTY: string;
 		npm_lifecycle_event: string;
 		npm_package_name: string;
 		LANG: string;
@@ -143,19 +145,19 @@ declare module '$env/dynamic/private' {
 		XPC_FLAGS: string;
 		npm_package_version: string;
 		XPC_SERVICE_NAME: string;
-		SHLVL: string;
 		HOME: string;
+		SHLVL: string;
 		TERMINFO: string;
 		ZSH_CACHE_DIR: string;
-		STARSHIP_SESSION_KEY: string;
 		LOGNAME: string;
+		STARSHIP_SESSION_KEY: string;
 		npm_lifecycle_script: string;
 		XDG_DATA_DIRS: string;
 		GHOSTTY_BIN_DIR: string;
 		BUN_INSTALL: string;
 		npm_config_user_agent: string;
-		Q_TERM: string;
 		QTERM_SESSION_ID: string;
+		Q_TERM: string;
 		OSLogRateLimit: string;
 		SECURITYSESSIONID: string;
 		npm_node_execpath: string;
