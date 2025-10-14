@@ -1,9 +1,8 @@
 <script>
 	import { onMount } from 'svelte';
+	import { base } from '$app/paths';
 	import { username, score, gameState, currentRound, lives, listensLeft, saveScore, getUserRank, mergedScoreboard, isOnline, syncScoreboards, gameLog } from '$lib/store.js';
 	import games from '$lib/games.json';
-	
-	console.log('Games loaded:', games);
 	
 	let currentGame = null;
 	let gameOptions = [];
@@ -39,7 +38,6 @@
 	}
 	
 	function startGame() {
-		console.log('Starting game, games available:', games.length);
 		if (!$username.trim()) return;
 		if (games.length === 0) {
 			alert('No games available! Add some game assets first.');
@@ -55,7 +53,6 @@
 	}
 	
 	function nextRound() {
-		console.log('nextRound called, games.length:', games.length);
 		if (games.length === 0) {
 			alert('No games available!');
 			$gameState = 'username';
@@ -63,14 +60,12 @@
 		}
 		
 		const availableGames = games.filter(g => !usedGames.includes(g.name));
-		console.log('availableGames:', availableGames);
 		if (availableGames.length === 0) {
 			endGame(true);
 			return;
 		}
 		
 		currentGame = availableGames[Math.floor(Math.random() * availableGames.length)];
-		console.log('currentGame selected:', currentGame);
 		usedGames.push(currentGame.name);
 		
 		gameOptions = [currentGame.name];
@@ -95,7 +90,6 @@
 		}
 		
 		gameOptions = gameOptions.sort(() => Math.random() - 0.5);
-		console.log('gameOptions:', gameOptions);
 		
 		$listensLeft = 3;
 		guessAttempt = 1;
@@ -109,7 +103,6 @@
 			audio.pause();
 			audio = null;
 		}
-		console.log('nextRound completed');
 	}
 	
 	function playSound() {
@@ -119,7 +112,7 @@
 			audio.pause();
 		}
 		
-		audio = new Audio(currentGame.sound);
+		audio = new Audio(base + currentGame.sound);
 		audio.play();
 		$listensLeft--;
 		currentRoundLog.soundPlays++;
@@ -184,7 +177,6 @@
 	}
 	
 	function endGame(won) {
-		console.log('endGame called, gameLog:', $gameLog);
 		saveScore($username, $score, $gameLog);
 		$gameState = 'gameover';
 	}
@@ -218,7 +210,6 @@
 				/>
 				<div class="card-actions justify-end">
 					<button class="btn btn-primary" on:click={() => {
-						console.log('Button clicked, username:', $username);
 						startGame();
 					}} disabled={!$username.trim()}>
 						Start Game
@@ -338,7 +329,7 @@
 							{isCorrect ? 'Correct!' : 'Wrong!'}
 						</h3>
 						<p class="mb-4">The answer was: <strong>{formatGameName(currentGame.name)}</strong></p>
-						<img src={currentGame.image} alt={currentGame.name} class="w-48 h-48 object-cover mx-auto rounded" />
+						<img src={base + currentGame.image} alt={currentGame.name} class="w-48 h-48 object-cover mx-auto rounded" />
 						{#if isCorrect}
 							<p class="mt-4 text-green-400">
 								+{lastPoints} points!

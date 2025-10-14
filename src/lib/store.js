@@ -109,7 +109,6 @@ export async function syncScoreboards() {
 			const onlineScore = onlineEntry ? (onlineEntry.points || onlineEntry.score || 0) : 0;
 			
 			if (!onlineEntry || localEntry.score > onlineScore) {
-				console.log(`Syncing ${localEntry.username}: ${localEntry.score} (online: ${onlineScore})`);
 				await saveScoreOnline(localEntry.username, localEntry.score, localEntry.log || []);
 				syncedAny = true;
 			}
@@ -124,7 +123,6 @@ export async function syncScoreboards() {
 		}
 		
 	} catch (error) {
-		console.log('Sync failed:', error);
 		mergedScoreboard.set(getScoreboard());
 	}
 }
@@ -141,9 +139,7 @@ export async function saveScoreOnline(name, points, log = []) {
 			redirect: 'follow'
 		});
 		
-		console.log(`Score sent online: ${name} - ${points}`);
 	} catch (error) {
-		console.log('Failed to save score online:', error);
 	}
 }
 

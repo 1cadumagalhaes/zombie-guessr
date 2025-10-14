@@ -1,6 +1,6 @@
 {
   ".svelte-kit/generated/client-optimized/app.js": {
-    "file": "_app/immutable/entry/app.DQ3OvslH.js",
+    "file": "_app/immutable/entry/app.B3Qki3bG.js",
     "name": "entry/app",
     "src": ".svelte-kit/generated/client-optimized/app.js",
     "isEntry": true,
@@ -29,7 +29,7 @@
     ]
   },
   ".svelte-kit/generated/client-optimized/nodes/1.js": {
-    "file": "_app/immutable/nodes/1.Bozf2mAC.js",
+    "file": "_app/immutable/nodes/1.Hvc5mtl1.js",
     "name": "nodes/1",
     "src": ".svelte-kit/generated/client-optimized/nodes/1.js",
     "isEntry": true,
@@ -37,11 +37,11 @@
     "imports": [
       "_qae27aW2.js",
       "_IHki7fMi.js",
-      "_CT5NAJ8h.js"
+      "_DhwcEMb9.js"
     ]
   },
   ".svelte-kit/generated/client-optimized/nodes/2.js": {
-    "file": "_app/immutable/nodes/2.CQL-pjfk.js",
+    "file": "_app/immutable/nodes/2.P_D3i_CL.js",
     "name": "nodes/2",
     "src": ".svelte-kit/generated/client-optimized/nodes/2.js",
     "isEntry": true,
@@ -49,22 +49,22 @@
     "imports": [
       "_qae27aW2.js",
       "_IHki7fMi.js",
-      "_DKn8yTY-.js"
+      "_88bH-r92.js"
     ]
   },
-  "_CT5NAJ8h.js": {
-    "file": "_app/immutable/chunks/CT5NAJ8h.js",
+  "_88bH-r92.js": {
+    "file": "_app/immutable/chunks/88bH-r92.js",
+    "name": "client",
+    "imports": [
+      "_qae27aW2.js"
+    ]
+  },
+  "_DhwcEMb9.js": {
+    "file": "_app/immutable/chunks/DhwcEMb9.js",
     "name": "entry",
     "imports": [
       "_qae27aW2.js",
-      "_DKn8yTY-.js"
-    ]
-  },
-  "_DKn8yTY-.js": {
-    "file": "_app/immutable/chunks/DKn8yTY-.js",
-    "name": "index",
-    "imports": [
-      "_qae27aW2.js"
+      "_88bH-r92.js"
     ]
   },
   "_IHki7fMi.js": {
@@ -76,12 +76,12 @@
     "name": "Component"
   },
   "node_modules/@sveltejs/kit/src/runtime/client/entry.js": {
-    "file": "_app/immutable/entry/start.C2C_H0kG.js",
+    "file": "_app/immutable/entry/start.CBFsW_xR.js",
     "name": "entry/start",
     "src": "node_modules/@sveltejs/kit/src/runtime/client/entry.js",
     "isEntry": true,
     "imports": [
-      "_CT5NAJ8h.js"
+      "_DhwcEMb9.js"
     ]
   }
 }

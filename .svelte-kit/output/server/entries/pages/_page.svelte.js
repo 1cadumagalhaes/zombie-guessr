@@ -1,4 +1,5 @@
 import { c as create_ssr_component, a as subscribe, b as add_attribute, e as escape, d as each, f as add_classes } from "../../chunks/ssr.js";
+import "@sveltejs/kit/internal/server";
 import { w as writable } from "../../chunks/index.js";
 const API_URL = "https://script.google.com/macros/s/AKfycbzm7_7UmBRz0vRgm4aYh0vbiVOor_wC7hzw8xHzWqpR55xVdYAcU_jmSmo86KuMUYqf/exec";
 const username = writable("");
@@ -52,7 +53,6 @@ async function syncScoreboards() {
       const onlineEntry = onlineScores.find((o) => o.username === localEntry.username);
       const onlineScore = onlineEntry ? onlineEntry.points || onlineEntry.score || 0 : 0;
       if (!onlineEntry || localEntry.score > onlineScore) {
-        console.log(`Syncing ${localEntry.username}: ${localEntry.score} (online: ${onlineScore})`);
         await saveScoreOnline(localEntry.username, localEntry.score, localEntry.log || []);
         syncedAny = true;
       }
@@ -64,7 +64,6 @@ async function syncScoreboards() {
       mergedScoreboard.set(finalMerged);
     }
   } catch (error) {
-    console.log("Sync failed:", error);
     mergedScoreboard.set(getScoreboard());
   }
 }
@@ -79,121 +78,12 @@ async function saveScoreOnline(name, points, log = []) {
       body: JSON.stringify({ username: name, score: points, log: JSON.stringify(log) }),
       redirect: "follow"
     });
-    console.log(`Score sent online: ${name} - ${points}`);
   } catch (error) {
-    console.log("Failed to save score online:", error);
   }
 }
 function getUserRank(name, scoreboard) {
   return scoreboard.findIndex((s) => s.username === name) + 1;
 }
-const games = [
-  {
-    name: "resident_evil_4",
-    sound: "/assets/games/resident_evil_4/7.mp3",
-    image: "/assets/games/resident_evil_4/image.jpg"
-  },
-  {
-    name: "resident_evil_4",
-    sound: "/assets/games/resident_evil_4/6.mp3",
-    image: "/assets/games/resident_evil_4/image.jpg"
-  },
-  {
-    name: "resident_evil_4",
-    sound: "/assets/games/resident_evil_4/4.mp3",
-    image: "/assets/games/resident_evil_4/image.jpg"
-  },
-  {
-    name: "resident_evil_4",
-    sound: "/assets/games/resident_evil_4/5.mp3",
-    image: "/assets/games/resident_evil_4/image.jpg"
-  },
-  {
-    name: "resident_evil_4",
-    sound: "/assets/games/resident_evil_4/1.mp3",
-    image: "/assets/games/resident_evil_4/image.jpg"
-  },
-  {
-    name: "resident_evil_4",
-    sound: "/assets/games/resident_evil_4/2.mp3",
-    image: "/assets/games/resident_evil_4/image.jpg"
-  },
-  {
-    name: "resident_evil_4",
-    sound: "/assets/games/resident_evil_4/3.mp3",
-    image: "/assets/games/resident_evil_4/image.jpg"
-  },
-  {
-    name: "resident_evil_3",
-    sound: "/assets/games/resident_evil_3/1.mp3",
-    image: "/assets/games/resident_evil_3/1.jpg"
-  },
-  {
-    name: "call_of_duty_black_ops",
-    sound: "/assets/games/call_of_duty_black_ops/4.mp3",
-    image: "/assets/games/call_of_duty_black_ops/image.webp"
-  },
-  {
-    name: "call_of_duty_black_ops",
-    sound: "/assets/games/call_of_duty_black_ops/5.mp3",
-    image: "/assets/games/call_of_duty_black_ops/image.webp"
-  },
-  {
-    name: "call_of_duty_black_ops",
-    sound: "/assets/games/call_of_duty_black_ops/1.mp3",
-    image: "/assets/games/call_of_duty_black_ops/image.webp"
-  },
-  {
-    name: "call_of_duty_black_ops",
-    sound: "/assets/games/call_of_duty_black_ops/2.mp3",
-    image: "/assets/games/call_of_duty_black_ops/image.webp"
-  },
-  {
-    name: "call_of_duty_black_ops",
-    sound: "/assets/games/call_of_duty_black_ops/3.mp3",
-    image: "/assets/games/call_of_duty_black_ops/image.webp"
-  },
-  {
-    name: "left_4_dead",
-    sound: "/assets/games/left_4_dead/1.mp3",
-    image: "/assets/games/left_4_dead/image.jpg"
-  },
-  {
-    name: "left_4_dead",
-    sound: "/assets/games/left_4_dead/2.mp3",
-    image: "/assets/games/left_4_dead/image.jpg"
-  },
-  {
-    name: "plants_vs_zombies",
-    sound: "/assets/games/plants_vs_zombies/1.mp3",
-    image: "/assets/games/plants_vs_zombies/image.webp"
-  },
-  {
-    name: "plants_vs_zombies",
-    sound: "/assets/games/plants_vs_zombies/2.mp3",
-    image: "/assets/games/plants_vs_zombies/image.webp"
-  },
-  {
-    name: "minecraft",
-    sound: "/assets/games/minecraft/1.mp3",
-    image: "/assets/games/minecraft/1.png"
-  },
-  {
-    name: "minecraft",
-    sound: "/assets/games/minecraft/2.mp3",
-    image: "/assets/games/minecraft/2.png"
-  },
-  {
-    name: "minecraft",
-    sound: "/assets/games/minecraft/3.mp3",
-    image: "/assets/games/minecraft/3.jpeg"
-  },
-  {
-    name: "the_last_of_us",
-    sound: "/assets/games/the_last_of_us/1.mp3",
-    image: "/assets/games/the_last_of_us/1.jpg"
-  }
-];
 const Page = create_ssr_component(($$result, $$props, $$bindings, slots) => {
   let userRank;
   let $lives, $$unsubscribe_lives;
@@ -214,7 +104,6 @@ const Page = create_ssr_component(($$result, $$props, $$bindings, slots) => {
   $$unsubscribe_listensLeft = subscribe(listensLeft, (value) => $listensLeft = value);
   $$unsubscribe_mergedScoreboard = subscribe(mergedScoreboard, (value) => $mergedScoreboard = value);
   $$unsubscribe_isOnline = subscribe(isOnline, (value) => $isOnline = value);
-  console.log("Games loaded:", games);
   userRank = $username ? getUserRank($username, $mergedScoreboard) : 0;
   {
     if ($gameState === "gameover") {
